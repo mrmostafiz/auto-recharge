@@ -1,0 +1,120 @@
+<UserControl x:Class="AutoRecharge.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource WindowBgBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
+        <StackPanel MaxWidth="920">
+            <TextBlock Text="{Binding Loc[SettingsTitle]}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource PrimaryBlueBrush}" Margin="0,0,0,12" />
+
+            <Border Background="#FFFFFF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Padding="16" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[BusinessSettings]}" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="14" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Loc[BusinessName]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding BusinessName}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Loc[DefaultLanguage]}" FontWeight="SemiBold" />
+                            <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding DefaultLanguage}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0">
+                            <TextBlock Text="{Binding Loc[MinAmount]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding MinRechargeAmount}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="2">
+                            <TextBlock Text="{Binding Loc[MaxAmount]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding MaxRechargeAmount}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <Button Content="{Binding Loc[SaveSettings]}" Command="{Binding SaveAppSettingsCommand}" Style="{StaticResource PrimaryActionButton}" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Background="#FFFFFF" BorderBrush="{StaticResource PanelBorderBrush}" BorderThickness="1" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="{Binding Loc[ProviderConfig]}" FontSize="14" FontWeight="Bold" Margin="0,0,0,6" />
+                    <TextBlock Text="{Binding CredentialHint}" Foreground="{StaticResource TextMutedBrush}" Margin="0,0,0,10" />
+
+                    <CheckBox Content="{Binding Loc[SandboxMode]}" IsChecked="{Binding IsSandbox}" FontWeight="SemiBold" Margin="0,0,0,10" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="14" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[ProviderName]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding ProviderName}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[AuthType]}" FontWeight="SemiBold" />
+                            <ComboBox ItemsSource="{Binding AuthTypes}" DisplayMemberPath="Value" SelectedValuePath="Key" SelectedValue="{Binding AuthType}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[BaseUrl]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding BaseUrl}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[TimeoutSeconds]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding TimeoutSeconds}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[ApiKey]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding ApiKey}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[ApiSecret]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding ApiSecret}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[RechargeEndpoint]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding RechargeEndpoint}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,8">
+                            <TextBlock Text="{Binding Loc[BalanceEndpoint]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding BalanceEndpoint}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Grid.Column="0">
+                            <TextBlock Text="{Binding Loc[StatusEndpoint]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding StatusEndpoint}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="4" Grid.Column="2">
+                            <TextBlock Text="{Binding Loc[CallbackUrl]}" FontWeight="SemiBold" />
+                            <TextBox Text="{Binding CallbackUrl}" Padding="6" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="{Binding Loc[SaveProvider]}" Command="{Binding SaveProviderConfigCommand}" Style="{StaticResource PrimaryActionButton}" HorizontalAlignment="Left" Margin="0,12,0,0" />
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource PrimaryBlueBrush}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

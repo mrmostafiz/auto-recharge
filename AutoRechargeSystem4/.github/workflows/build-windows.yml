@@ -1,0 +1,61 @@
+name: Build Auto Recharge System 4.0 (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore AutoRechargeSystem4.sln
+
+      - name: Build Solution (Release)
+        run: dotnet build AutoRechargeSystem4.sln --configuration Release --no-restore
+
+      - name: Run Unit Tests
+        run: dotnet test tests/UnitTests/AutoRecharge.UnitTests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish WPF Desktop App (Self-Contained win-x64)
+        run: >
+          dotnet publish src/AutoRecharge.Desktop/AutoRecharge.Desktop.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          --output publish/Desktop-win-x64
+
+      - name: Publish ASP.NET Core API (Self-Contained win-x64)
+        run: >
+          dotnet publish src/AutoRecharge.Api/AutoRecharge.Api.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output publish/Api-win-x64
+
+      - name: Upload Desktop Artifact (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoRechargeSystem4-Desktop-win-x64
+          path: publish/Desktop-win-x64
+
+      - name: Upload Backend API Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoRechargeSystem4-Api-win-x64
+          path: publish/Api-win-x64
